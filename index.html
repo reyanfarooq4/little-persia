@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Persia</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f1de;
+    background-image: radial-gradient(circle at top, rgba(255,220,150,0.22), transparent 45%);
+    line-height: 1.9;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, rgb(121, 18, 18), rgb(105, 17, 17));
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 5px solid #daa520;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+header h1 {
+    font-size: 3.5em;
+    color: #ffd700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.hero-subtitle {
+    color: rgba(255,255,255,0.85);
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.8;
+    opacity: 0.95;
+}
+
+/* NAV BAR */
+nav {
+    background-color: #8b4513;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.nav-text {
+    font-size: 14px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.nav-links a {
+    color: #ffd700;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+.nav-cta a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    background: #ffd700;
+    color: #8b4513;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-cta a:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+hr {
+    margin: 32px auto;
+    max-width: 880px;
+    border: none;
+    height: 1px;
+    background: rgba(139,69,19,0.18);
+}
+
+/* BOX STYLE (REUSABLE) */
+.box {
+    background: #ede6d3;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* TEXT */
+h1 {
+    text-align: center;
+    color: #8b4513;
+}
+
+h2 {
+    color: #a0522d;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #a17a19;
+    padding-bottom: 5px;
+}
+
+p {
+    color: #333;
+    text-align: justify;
+    margin-top: 10px;
+}
+
+/* LIST */
+ul {
+    margin-left: 20px;
+}
+
+/* IMAGES */
+.images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    justify-items: center;
+}
+
+.images img {
+    width: 100%;
+    max-width: 280px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid rgba(0,0,0,0.15);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+}
+
+ /* MENU HEADER */
+.menu-header {
+    background: linear-gradient(135deg, #8b0000, #6e120f);
+    color: #ffd700;
+    text-align: center;
+    padding: 22px 18px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border-radius: 12px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+/* MENU ITEMS */
+.item {
+    display: flex;
+    justify-content: space-between;
+    background: #fff;
+    color: #333;
+    padding: 14px 16px;
+    margin: 12px 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 25px rgba(0,0,0,0.12);
+}
+
+.contact-card {
+    border: 1px solid rgba(139, 69, 19, 0.16);
+    background: linear-gradient(180deg, #fff8f0 0%, #f1e4d7 100%);
+}
+
+.button-link {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #8b4513;
+    color: #ffd700;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.button-link:hover {
+    background: #6e120f;
+    transform: translateY(-1px);
+}
+
+/* FOOTER */
+footer {
+    text-align: left;
+    padding: 42px 24px;
+    background: linear-gradient(135deg, #5d0808, #8b0000);
+    color: #fff;
+}
+
+.footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: start;
+}
+
+.footer-column {
+    min-width: 0;
+}
+
+.footer-column h3 {
+    margin-bottom: 10px;
+    color: #ffe29a;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.foot-logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.foot-tag {
+    opacity: 0.9;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.footer-links a {
+    color: #ffe29a;
+    text-decoration: none;
+    background: rgba(255,255,255,0.08);
+    padding: 8px 12px;
+    border-radius: 999px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.footer-links a:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-1px);
+}
+
+.footer-inner p,
+.footer-inner a {
+    color: #fff;
+}
+
+.footer-inner a {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-inner a:hover {
+    color: #ffea79;
+}
+
+.footer-copy {
+    font-size: 0.95rem;
+    opacity: 0.88;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+.footer-note {
+    font-size: 0.88rem;
+    opacity: 0.78;
+    margin-top: 14px;
+}
+
+@media (max-width: 760px) {
+    header {
+        padding: 32px 16px;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+        padding: 0 6px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-cta {
+        width: 100%;
+    }
+
+    .nav-cta a {
+        width: 100%;
+    }
+
+    .container {
+        margin: 16px auto;
+        padding: 0 10px;
+    }
+
+    .box {
+        padding: 16px;
+    }
+
+    .images img {
+        height: 200px;
+    }
+
+    .menu-header {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>LITTLE PERSIA</h1>
+    <p class="hero-subtitle">Authentic Persian dishes, warm hospitality, and an elegant dining experience inspired by centuries of flavour.</p>
+</header>
+
+<nav aria-label="Primary navigation">
+    <div class="nav-text">🍽️ WELCOME TO LITTLE PERSIA 🍽️</div>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta"><a href="#order-section">Order Now</a></div>
+</nav>
+
+<main>
+<div class="container" id="about">
+
+<h2>ABOUT LITTLE PERSIA</h2>
+
+<div class="box">
+    <h2>Our Story</h2>
+    <p>
+        Welcome to Little Persia, your gateway to authentic Persian cuisine and soulful hospitality. We celebrate the rich flavours and traditions of Persia with dishes inspired by generations of time-honoured recipes.
+    </p>
+</div>
+
+<div class="box">
+    <h2>Our Mission</h2>
+    <p>
+        At Little Persia, our mission is to delight every guest with genuine Persian flavours, carefully sourced ingredients, and warm, welcoming service for every occasion.
+    </p>
+</div>
+
+<div class="box">
+    <h2>Our Cuisine</h2>
+    <p>
+        Persian cuisine is celebrated for aromatic spices, balanced flavours, and elegant comfort. Our menu features favourites such as Kebabs, Tahdig, Khoresh stews, and fragrant rice dishes crafted with authentic technique and modern style.
+    </p>
+</div>
+
+<div class="box">
+    <h2>Dining Experience</h2>
+    <p>
+        Step into Little Persia and enjoy a warm, elegant setting designed for family meals, intimate dinners, and special celebrations. Every visit brings new flavours, friendly service, and a touch of Persian charm.
+    </p>
+</div>
+
+<div class="box">
+    <h2>Quality & Authenticity</h2>
+    <p>
+        We source premium ingredients and prepare each dish with respect for Persian tradition. Our chefs blend heritage recipes with fresh, thoughtful presentation so every bite feels authentic and memorable.
+    </p>
+</div>
+
+<div class="box">
+    <h2>Why Choose Little Persia?</h2>
+   <ul>
+            <li><b>Authentic Recipes:</b> Traditional Persian dishes prepared using time-honored methods</li>
+            <li><b>Expert Chefs:</b> Our team brings decades of culinary expertise</li>
+            <li><b>Premium Ingredients:</b> Only the finest and freshest ingredients</li>
+            <li><b>Warm Hospitality:</b> Experience genuine Persian hospitality</li>
+            <li><b>Elegant Atmosphere:</b> Perfect setting for any occasion</li>
+        </ul>
+</div>
+
+<div class="box images" id="gallery">
+    <img src="res1.jpeg" alt="Persian rice dish" loading="lazy">
+    <img src="res2.jpeg" alt="Persian dining interior" loading="lazy">
+    <img src="res3.jpeg" alt="Persian kebab platter" loading="lazy">
+    <img src="res5.jpeg" alt="Fresh Persian ingredients" loading="lazy">
+    <img src="res6.jpeg" alt="Traditional Persian serving" loading="lazy">
+    <img src="res7.jpeg" alt="Restaurant atmosphere" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Chef plating a Persian dish" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="Close-up of a gourmet meal" loading="lazy">
+</div>
+
+</div>
+
+<hr>
+
+<div id="order-section"></div>
+<div class="menu-header" id="menu">LITTLE PERSIA MENU</div>
+
+<div class="container">
+
+<div class="box">
+    <h2>Kebabs</h2>
+    <div class="item">Koobideh Kebab <span>₹450</span></div>
+    <div class="item">Joojeh Kebab <span>₹500</span></div>
+    <div class="item">Barg Kebab <span>₹650</span></div>
+    <div class="item">Mixed Kebab Platter <span>₹900</span></div>
+</div>
+
+<div class="box">
+    <h2>Rice & Traditional Dishes</h2>
+    <div class="item">Zereshk Polo <span>₹550</span></div>
+    <div class="item">Baghali Polo <span>₹600</span></div>
+    <div class="item">Chelo Rice <span>₹300</span></div>
+    <div class="item">Tahdig <span>₹350</span></div>
+</div>
+
+<div class="box">
+    <h2>Stews (Khoresh)</h2>
+    <div class="item">Ghormeh Sabzi <span>₹550</span></div>
+    <div class="item">Fesenjan <span>₹650</span></div>
+    <div class="item">Khoresh Bademjan <span>₹500</span></div>
+</div>
+
+<div class="box">
+    <h2>Starters & Sides</h2>
+    <div class="item">Mast-o-Khiar <span>₹200</span></div>
+    <div class="item">Hummus & Bread <span>₹250</span></div>
+    <div class="item">Shirazi Salad <span>₹220</span></div>
+</div>
+
+<div class="box">
+    <h2>Desserts & Drinks</h2>
+    <div class="item">Bastani Ice Cream <span>₹300</span></div>
+    <div class="item">Faloodeh <span>₹280</span></div>
+    <div class="item">Persian Tea <span>₹150</span></div>
+</div>
+
+</div>
+
+<section class="box contact-card" id="contact">
+    <h2>Contact & Reservations</h2>
+    <p>Ready to taste Persia? Reserve a table, order for pickup, or send a quick WhatsApp message and we’ll respond right away.</p>
+    <p><strong>Phone:</strong> 7889767498 | <strong>Email:</strong> littlepersia@gmail.com</p>
+    <p><strong>WhatsApp:</strong> <a class="button-link" href="https://wa.me/917889767498?text=Hello%20Little%20Persia!%20I%20would%20like%20to%20order%20or%20reserve%20a%20table." target="_blank" rel="noreferrer">Message Us on WhatsApp</a></p>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-column">
+      <div class="foot-logo">Little Persia</div>
+      <p class="foot-tag">Persian heart, modern hospitality — memorable meals for every table.</p>
+      <p class="footer-copy">Enjoy our signature stews, saffron rice, and fresh grilled kebabs in a warm, inviting atmosphere.</p>
+    </div>
+    <div class="footer-column">
+      <h3>Visit Us</h3>
+      <p>📍 Batwara, Srinagar, Jammu and Kashmir</p>
+      <p>📞 7889767498</p>
+      <p>✉️ <a href="mailto:littlepersia@gmail.com">littlepersia@gmail.com</a></p>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-column">
+      <h3>Opening Hours</h3>
+      <p>Mon–Sun: 11:00 AM – 10:30 PM</p>
+      <p>Friday dinner specials available.</p>
+      <p class="footer-copy">Reserve ahead with WhatsApp for pickup or table bookings.</p>
+      <p><a class="button-link footer-cta" href="#contact">Message Us on WhatsApp</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
